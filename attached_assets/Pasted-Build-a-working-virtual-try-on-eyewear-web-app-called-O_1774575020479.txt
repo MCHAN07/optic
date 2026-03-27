@@ -1,0 +1,158 @@
+Build a working virtual try-on eyewear web app called “OptiTry” using React + Vite + Tailwind.
+
+IMPORTANT:
+This is NOT just a UI project. You MUST implement a REAL working webcam-based face tracking system and overlay glasses that follow the user's face in real-time.
+
+If you cannot fully implement 3D, you MUST implement a stable 2D overlay system using MediaPipe Face Mesh.
+
+-----------------------------------
+CORE TECH REQUIREMENTS (MANDATORY)
+-----------------------------------
+
+1. USE MEDIAPIPE FACE MESH (REQUIRED)
+- Use @mediapipe/face_mesh via CDN or npm
+- Detect 468 facial landmarks in real-time
+- Track at least:
+  - left eye (landmark ~33)
+  - right eye (landmark ~263)
+  - nose (landmark ~1)
+
+2. USE WEBCAM (REQUIRED)
+- Use navigator.mediaDevices.getUserMedia
+- Show webcam video on screen
+- Mirror the video (scaleX(-1)) for natural UX
+
+3. DRAW OVERLAY USING CANVAS (REQUIRED)
+- Place a <canvas> on top of the video
+- Draw glasses PNG dynamically using canvas context
+- DO NOT use static positioning (must follow face)
+
+4. POSITIONING LOGIC (VERY IMPORTANT)
+You MUST calculate:
+
+- centerX = midpoint between left eye and right eye
+- centerY = midpoint between left eye and right eye
+
+- eyeDistance = distance between left and right eye
+- scale = eyeDistance * constant
+
+- angle = atan2(rightEye.y - leftEye.y, rightEye.x - leftEye.x)
+
+Then:
+- translate canvas to centerX, centerY
+- rotate by angle
+- draw glasses centered
+- scale based on eyeDistance
+
+5. STABILITY
+- Smooth movement using interpolation (lerp)
+- Avoid jittering
+- Clamp extreme values
+
+-----------------------------------
+IMPLEMENTATION DETAILS
+-----------------------------------
+
+Create a React component: CameraTryOn.jsx
+
+Inside it:
+- videoRef
+- canvasRef
+
+Continuously process frames using requestAnimationFrame
+
+For each frame:
+- send video to MediaPipe
+- get landmarks
+- calculate position
+- clear canvas
+- draw glasses image
+
+-----------------------------------
+GLASSES DATA (IMPORTANT)
+-----------------------------------
+
+Each product MUST include:
+- overlayImage (transparent PNG)
+- frameWidth (relative scale)
+- frameHeight
+
+Example:
+{
+  id: 1,
+  name: "Aero Black",
+  price: 199000,
+  overlayImage: "/glasses/aero.png",
+  frameWidth: 1.6,
+  frameHeight: 0.6,
+  buyUrl: "https://example.com/product/aero-black"
+}
+
+-----------------------------------
+INTERACTION (IMPORTANT)
+-----------------------------------
+
+When user clicks a product:
+- set it as selectedProduct
+- update overlay image in CameraTryOn
+
+When user clicks "Buy Now":
+- open buyUrl in new tab
+
+-----------------------------------
+DEBUG REQUIREMENTS
+-----------------------------------
+
+If face tracking fails:
+- show message: "Face not detected"
+
+Also:
+- log landmarks in console for debugging
+
+-----------------------------------
+UI (KEEP SIMPLE BUT CLEAN)
+-----------------------------------
+
+- Left side: webcam + overlay
+- Right side: product list
+- Clean minimal layout (white, black, gray)
+- Responsive
+
+-----------------------------------
+IMPORTANT RULES
+-----------------------------------
+
+- DO NOT fake the try-on feature
+- DO NOT use static images pretending to be AR
+- MUST use real face tracking
+- MUST use canvas drawing
+- MUST calculate rotation and scale
+- MUST be functional in browser
+
+-----------------------------------
+OPTIONAL (IF POSSIBLE)
+-----------------------------------
+
+- Add toggle to switch glasses
+- Add smoothing factor (lerp)
+- Add button to turn camera on/off
+
+-----------------------------------
+FINAL OUTPUT
+-----------------------------------
+
+Provide FULL WORKING CODE:
+- React components
+- FaceMesh integration
+- Canvas drawing logic
+- Sample glasses PNG usage
+- No missing parts
+
+The result must be:
+- Webcam opens
+- Face is detected
+- Glasses follow face in real-time
+- Clicking product changes glasses
+- Buy button works
+
+If any part is not implemented, fix it until fully working.
