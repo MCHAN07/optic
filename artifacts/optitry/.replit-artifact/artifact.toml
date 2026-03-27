@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "OptiTry - Virtual Eyewear"
+version = "1.0.0"
+id = "artifacts/optitry"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22300
+
+[services.development]
+run = "pnpm --filter @workspace/optitry run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/optitry", "run", "build" ]
+publicDir = "artifacts/optitry/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22300"
+BASE_PATH = "/"
